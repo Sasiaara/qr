@@ -1,8 +1,10 @@
 {
+  "id": "./",
   "name": "QR Code Generator",
   "short_name": "QR Maker",
   "description": "லிங்க் கொடுத்தால் உடனடியாக QR Code உருவாக்கும் PWA செயலி",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#eef2ff",
   "theme_color": "#4f46e5",
@@ -10,12 +12,14 @@
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

@@ -1,48 +1,40 @@
 <!DOCTYPE html>
-<html>
-<body style="font-family: sans-serif; padding: 30px;">
-  <h3>PWA Icons Download</h3>
-  <button onclick="downloadIcon(192)" style="padding:10px 16px; margin-right:10px;">Download icon-192.png</button>
-  <button onclick="downloadIcon(512)" style="padding:10px 16px;">Download icon-512.png</button>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>QR Code Generator</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>QR Code Generator</h1>
+    <p class="subtitle">உங்கள் லிங்கை உள்ளிட்டு QR Code உருவாக்குங்கள்</p>
 
-  <script>
-    function downloadIcon(size) {
-      const c = document.createElement("canvas");
-      c.width = size;
-      c.height = size;
-      const ctx = c.getContext("2d");
+    <div class="input-group">
+      <input
+        type="url"
+        id="urlInput"
+        placeholder="https://example.com"
+        autocomplete="off"
+      />
+      <div id="errorMsg" class="error-msg">தயவுசெய்து சரியான லிங்கை உள்ளிடவும்!</div>
+      <button id="generateBtn" class="btn-primary">QR Code உருவாக்கு</button>
+    </div>
 
-      ctx.fillStyle = "#4f46e5";
-      ctx.fillRect(0, 0, size, size);
+    <div id="qr-wrapper">
+      <div id="qrcode"></div>
+      <button id="downloadBtn" class="btn-download">PNG ஆக பதிவிறக்கவும்</button>
+    </div>
 
-      const s = size / 8;
-      // 3 QR Corner Boxes
-      [
-        [s, s],
-        [s * 4.5, s],
-        [s, s * 4.5]
-      ].forEach(([x, y]) => {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(x, y, s * 2.5, s * 2.5);
-        ctx.fillStyle = "#4f46e5";
-        ctx.fillRect(x + s * 0.45, y + s * 0.45, s * 1.6, s * 1.6);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(x + s * 0.85, y + s * 0.85, s * 0.8, s * 0.8);
-      });
+    <button id="installBtn" class="btn-install">App-ஐ Install செய்</button>
+  </main>
 
-      // Bottom-right pattern
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(s * 4.5, s * 4.5, s, s);
-      ctx.fillRect(s * 6, s * 4.5, s, s);
-      ctx.fillRect(s * 5.25, s * 5.25, s, s);
-      ctx.fillRect(s * 4.5, s * 6, s, s);
-      ctx.fillRect(s * 6, s * 6, s, s);
-
-      const a = document.createElement("a");
-      a.href = c.toDataURL("image/png");
-      a.download = `icon-${size}.png`;
-      a.click();
-    }
-  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
